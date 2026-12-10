@@ -1,6 +1,6 @@
 # Tool reference
 
-The RegAI Legal MCP exposes 11 tools (the 2 agency-regulation tools, 金融法規, 經濟法規, 智慧財產 and 租稅法規, return results on MCP Pro). All are read-only and idempotent
+The RegAI Legal MCP exposes 11 tools (the 2 agency-regulation tools, 金融法規, 經濟法規, 智慧財產, 租稅法規 and 勞動法規, return results on MCP Pro). All are read-only and idempotent
 (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`).
 Text inputs (queries, law names, phrases) are **Traditional Chinese**.
 
@@ -12,7 +12,7 @@ what is possible and for writing better prompts.
 - [Court decisions](#court-decisions): `search_decisions`,
   `search_decisions_exact`, `get_decision_details`,
   `search_grand_chamber_decisions`
-- [Financial regulations](#financial-regulations-金融法規), [economic regulations](#economic-regulations-經濟法規), [intellectual property](#intellectual-property-智慧財產) and [tax regulations](#tax-regulations-租稅法規):
+- [Financial regulations](#financial-regulations-金融法規), [economic regulations](#economic-regulations-經濟法規), [intellectual property](#intellectual-property-智慧財產), [tax regulations](#tax-regulations-租稅法規) and [labor regulations](#labor-regulations-勞動法規):
   `search_domain_corpus`, `get_domain_document` (MCP Pro)
 
 Case-type codes used by the decision tools: `C` 憲法 (constitutional),
@@ -183,6 +183,8 @@ The full text of one decision, every fragment in order.
 | `jid` | string | yes | The decision id exactly as returned by the search tools, e.g. `TPSM,110,台上大,3997,20220428,2`. A Council of Grand Justices Interpretation is read the same way, by its jid (`JCCC,110,釋,812,20211210`) or as `釋字第812號`; a Constitutional Court judgment by its jid (`JCCC,111,憲判,8,20220527`) or as `111年憲判字第8號` |
 | `lang` | string | no | `en` returns the official English text of a 釋字 interpretation where one exists; ignored for other decisions |
 
+A decision that cites Ministry of Labor rulings by their 字號 ends with 【本裁判引用之勞動部函釋】, listing them with the ids to pass to `get_domain_document` (MCP Pro for the text).
+
 ### `search_grand_chamber_decisions`: Search Grand Chamber rulings
 
 Search Grand Chamber (大法庭) rulings: how the Supreme Court (civil and
@@ -226,10 +228,10 @@ results, and the call is not counted toward the monthly limit.
 | `unit` | string | no | Only one issuing unit: `銀行局`, `證券期貨局`, `保險局`, `檢查局` or `本會` |
 | `include_repealed` | boolean | no | Include records no longer in force (default false) |
 | `limit` | integer | no | Maximum records (default 10, max 20) |
-| `domain` | string[] | no | Only these databases: `finance` (金融法規), `economy` (經濟法規), `ip` (智慧財產), `tax` (租稅法規); omit for all |
+| `domain` | string[] | no | Only these databases: `finance` (金融法規), `economy` (經濟法規), `ip` (智慧財產), `tax` (租稅法規), `labor` (勞動法規); omit for all |
 | `year_from` | integer | no | Earliest issue year (發布日期), inclusive: ROC year (`110`) or Gregorian (`2021`); values up to 200 are read as ROC. Set only when the user asks for a period |
 | `year_to` | integer | no | Latest issue year, inclusive |
-| `topic` | string[] | no | 智慧財產: these rights: `patent` 專利, `trademark` 商標, `copyright` 著作權, `trade_secret` 營業秘密, `ic_layout` 積體電路電路布局, `optical_disc` 光碟, `other` 其他. 租稅法規: these taxes by law name: `稅捐稽徵法`, `所得稅法`, `所得基本稅額條例`, `營業稅法`, `貨物稅條例`, `特種貨物及勞務稅條例`, `菸酒稅法`, `證券交易稅條例`, `期貨交易稅條例`, `遺產及贈與稅法`, `土地稅法`, `房屋稅條例`, `契稅條例`, `娛樂稅法`, `印花稅法`, `使用牌照稅法`, `關稅法`, `海關緝私條例`. Omit for all |
+| `topic` | string[] | no | 智慧財產: these rights: `patent` 專利, `trademark` 商標, `copyright` 著作權, `trade_secret` 營業秘密, `ic_layout` 積體電路電路布局, `optical_disc` 光碟, `other` 其他. 租稅法規: these taxes by law name: `稅捐稽徵法`, `所得稅法`, `所得基本稅額條例`, `營業稅法`, `貨物稅條例`, `特種貨物及勞務稅條例`, `菸酒稅法`, `證券交易稅條例`, `期貨交易稅條例`, `遺產及贈與稅法`, `土地稅法`, `房屋稅條例`, `契稅條例`, `娛樂稅法`, `印花稅法`, `使用牌照稅法`, `關稅法`, `海關緝私條例`. 勞動法規: these 目 (categories): `organization` 組織, `labor_relations` 勞動關係, `labor_insurance` 勞動保險, `welfare_retirement` 勞動福祉退休, `labor_standards` 勞動條件及就業平等, `occupational_safety` 職業安全衛生, `labor_inspection` 勞動檢查, `vocational_training` 職業訓練, `employment_services` 就業服務, `other` 其他 (key or label). Omit for all |
 
 Each result shows the title (with the article or point that matched), category, issuing unit,
 字號, date, id (`fsc:GL004294`), status when not plainly in force, and the matching text.
@@ -327,6 +329,36 @@ article.
 
 Ids look like `tax:G0340105:台財稅32058` (the tax's law code and the document number). Same plans as financial
 regulations: MCP Pro / RegAI Pro, an upgrade message on Free.
+
+## Labor regulations (勞動法規)
+
+The Ministry of Labor's (勞動部, MOL) rules and rulings, searched with the same two tools; pass `domain: ["labor"]` to
+search them alone, and `topic` to narrow by 目 (e.g. `topic: ["labor_standards"]`). Sources:
+
+- the MOL's laws and regulations database (勞動法令查詢系統, laws.mol.gov.tw): its administrative rules (行政規則, about
+  970), the substantive regulations and regulations the national laws database does not hold, and every ruling,
+  interpretive order and notice (函釋・解釋令・公告, about 7,400) on the Labor Standards Act, labor insurance, labor
+  pensions, employment services and foreign workers, occupational safety and health, labor disputes, unions and
+  vocational training, including those of the former Council of Labor Affairs and the Ministry of the Interior;
+- the Occupational Safety and Health Administration's guidelines (指引), which are guidance, not binding rules;
+- Workforce Development Agency rules the laws database does not list.
+
+Each hit is tagged with its 目, e.g. 〔勞動法規・勞動條件及就業平等・函釋（函）〕. A ruling takes the 目 of the articles it
+relates to, so it can have several. `get_domain_document` lists the 目, the related articles the laws database links
+to the ruling (相關法條), the editor's notes (編註) and the apex-tier court decisions that cite the ruling by its 字號
+(引用本函釋之裁判), each with its `jid` for `get_decision_details`; `get_decision_details` in turn ends with the
+Ministry of Labor rulings a decision cites.
+
+**Status.** A ruling the MOL marks as repealed (廢) is marked 已廢止 or 已停止適用, with the repealing ruling when the
+editor's notes name it; one that stops on a future date says so. A ruling only partly repealed is not marked: read
+its 編註. Repealed records are left out unless `include_repealed`.
+
+**References.** Labor statutes and regulations are not copied: they appear as article hits marked 綜合法規, and law tools
+(e.g. `get_article_by_number` on 勞動基準法 第24條) end with 【相關專業法規】 naming the 〔勞動法規〕 rulings related to that
+article. A Ministry of Finance ruling that 租稅法規 also holds is served from 租稅法規.
+
+Ids look like `molint:20241231:勞職授1130207863` (a ruling: its date, 字 and number), `mol:FL015101` (a rule) and
+`osha:212505` (a guideline). Same plans as financial regulations: MCP Pro / RegAI Pro, an upgrade message on Free.
 
 ---
 

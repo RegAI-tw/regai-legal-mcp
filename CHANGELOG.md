@@ -3,6 +3,20 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
+## 2026-12-10 — Labor regulations (勞動法規), MCP Pro
+
+- New content in `search_domain_corpus` / `get_domain_document`: the Ministry of Labor's (勞動部) administrative rules,
+  substantive regulations and every ruling, interpretive order and notice in its laws and regulations database
+  (勞動法令查詢系統, laws.mol.gov.tw; about 7,400 rulings back to the Ministry of the Interior era), the Occupational
+  Safety and Health Administration's guidelines (指引) and some Workforce Development Agency rules (about 8,500 records).
+  Labor statutes appear as 綜合法規 article hits, and law tools note the related 勞動法規 rulings.
+- `domain` accepts `labor`, and `topic` also takes a 目 (category): `labor_standards` 勞動條件及就業平等,
+  `labor_insurance` 勞動保險, `employment_services` 就業服務, `occupational_safety` 職業安全衛生, … (key or label).
+- `get_domain_document` lists a ruling's 目, its related articles (相關法條) and the apex-tier court decisions that cite
+  it by 字號, with each `jid`; `get_decision_details` ends with the Ministry of Labor rulings a decision cites.
+- Ids look like `molint:20241231:勞職授1130207863` (rulings) and `mol:FL015101` (rules). Same plans as before: results
+  on MCP Pro and RegAI Pro, an upgrade message on Free.
+
 ## 2026-11-27 — Decision ordering and paging; 專業法規 year filter; MOF regulations in 租稅法規
 
 - **Court decisions are never left out by date.** `search_decisions` ranks by relevance only and gains `order`
