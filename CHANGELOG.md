@@ -3,6 +3,15 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
+## 2026-12-17 — Clearer limit messages
+
+- When a call is refused because of the plan's call limit or monthly limit, the message states the limit, when the
+  next call will be accepted, and that retrying sooner does not help, with a link to the plans page
+  (https://regai.tw/pricing). The agency-regulation tools' message on the Free plan names the five databases they
+  cover; statutes and court decisions remain available. Refused calls are not counted.
+- On the Free plan, a result that leaves 3 or fewer calls available right now ends with a short note saying how many
+  are left and when the next one is accepted.
+
 ## 2026-12-17 — Fetch an article before citing it
 
 - `get_article_by_number` and the server instructions now say that article text comes from the tools, not from
