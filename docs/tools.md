@@ -63,6 +63,10 @@ match.
 The exact text of one article. Returns the current version and, for a pending
 amendment, its historical counterpart too.
 
+Use it to get an article's exact text before citing it by number, including articles of
+laws other than the one searched; several articles can be fetched in parallel. An article
+not found here should not be cited by number as if verified.
+
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `law_name` | string | yes | Official law name, e.g. `民法`, `中華民國刑法`, `勞動基準法` |

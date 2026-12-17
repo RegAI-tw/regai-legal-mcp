@@ -3,6 +3,12 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
+## 2026-12-17 — Fetch an article before citing it
+
+- `get_article_by_number` and the server instructions now say that article text comes from the tools, not from
+  memory: an article cited by number whose text has not been returned in the conversation is fetched first (several
+  in parallel), and one that cannot be found is not cited as if verified. Descriptions only; no parameter changes.
+
 ## 2026-12-10 — Labor regulations (勞動法規), MCP Pro
 
 - New content in `search_domain_corpus` / `get_domain_document`: the Ministry of Labor's (勞動部) administrative rules,
