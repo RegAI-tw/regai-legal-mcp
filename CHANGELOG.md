@@ -3,6 +3,14 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
+## 2026-12-21 — Central bank regulations (央行法令), MCP Pro
+
+- New content in `search_domain_corpus` / `get_domain_document`: the Central Bank's (中央銀行) administrative rules and
+  substantive regulations that the national laws database lacks (about 90) and about 490 circulars (行政令函) since 1979.
+- `domain` accepts `cbc`, and `topic` also takes a 法規體系 (category): `forex` 外匯, `banking` 業務, `issuing` 發行,
+  `treasury` 國庫, … (key or label).
+- A circular the source does not mark as no longer applicable says so in its status, with a note on later changes.
+
 ## 2026-12-17 — Clearer limit messages
 
 - When a call is refused because of the plan's call limit or monthly limit, the message states the limit, when the

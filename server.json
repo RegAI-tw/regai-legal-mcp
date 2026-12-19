@@ -3,7 +3,7 @@
   "name": "tw.regai/legal",
   "title": "RegAI Legal MCP (Taiwan)",
   "description": "Taiwan law, court decisions and agency regulations for your AI: statutes, rulings, read-only.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "websiteUrl": "https://regai.tw/mcp",
   "repository": {
     "url": "https://github.com/RegAI-tw/regai-legal-mcp",

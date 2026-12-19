@@ -1,6 +1,6 @@
 # Tool reference
 
-The RegAI Legal MCP exposes 11 tools (the 2 agency-regulation tools, 金融法規, 經濟法規, 智慧財產, 租稅法規 and 勞動法規, return results on MCP Pro). All are read-only and idempotent
+The RegAI Legal MCP exposes 11 tools (the 2 agency-regulation tools, 金融法規, 經濟法規, 智慧財產, 租稅法規, 勞動法規 and 央行法令, return results on MCP Pro). All are read-only and idempotent
 (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`).
 Text inputs (queries, law names, phrases) are **Traditional Chinese**.
 
@@ -12,7 +12,7 @@ what is possible and for writing better prompts.
 - [Court decisions](#court-decisions): `search_decisions`,
   `search_decisions_exact`, `get_decision_details`,
   `search_grand_chamber_decisions`
-- [Financial regulations](#financial-regulations-金融法規), [economic regulations](#economic-regulations-經濟法規), [intellectual property](#intellectual-property-智慧財產), [tax regulations](#tax-regulations-租稅法規) and [labor regulations](#labor-regulations-勞動法規):
+- [Financial regulations](#financial-regulations-金融法規), [economic regulations](#economic-regulations-經濟法規), [intellectual property](#intellectual-property-智慧財產), [tax regulations](#tax-regulations-租稅法規), [labor regulations](#labor-regulations-勞動法規) and [central bank regulations](#central-bank-regulations-央行法令):
   `search_domain_corpus`, `get_domain_document` (MCP Pro)
 
 Case-type codes used by the decision tools: `C` 憲法 (constitutional),
@@ -232,10 +232,10 @@ results, and the call is not counted toward the monthly limit.
 | `unit` | string | no | Only one issuing unit: `銀行局`, `證券期貨局`, `保險局`, `檢查局` or `本會` |
 | `include_repealed` | boolean | no | Include records no longer in force (default false) |
 | `limit` | integer | no | Maximum records (default 10, max 20) |
-| `domain` | string[] | no | Only these databases: `finance` (金融法規), `economy` (經濟法規), `ip` (智慧財產), `tax` (租稅法規), `labor` (勞動法規); omit for all |
+| `domain` | string[] | no | Only these databases: `finance` (金融法規), `economy` (經濟法規), `ip` (智慧財產), `tax` (租稅法規), `labor` (勞動法規), `cbc` (央行法令); omit for all |
 | `year_from` | integer | no | Earliest issue year (發布日期), inclusive: ROC year (`110`) or Gregorian (`2021`); values up to 200 are read as ROC. Set only when the user asks for a period |
 | `year_to` | integer | no | Latest issue year, inclusive |
-| `topic` | string[] | no | 智慧財產: these rights: `patent` 專利, `trademark` 商標, `copyright` 著作權, `trade_secret` 營業秘密, `ic_layout` 積體電路電路布局, `optical_disc` 光碟, `other` 其他. 租稅法規: these taxes by law name: `稅捐稽徵法`, `所得稅法`, `所得基本稅額條例`, `營業稅法`, `貨物稅條例`, `特種貨物及勞務稅條例`, `菸酒稅法`, `證券交易稅條例`, `期貨交易稅條例`, `遺產及贈與稅法`, `土地稅法`, `房屋稅條例`, `契稅條例`, `娛樂稅法`, `印花稅法`, `使用牌照稅法`, `關稅法`, `海關緝私條例`. 勞動法規: these 目 (categories): `organization` 組織, `labor_relations` 勞動關係, `labor_insurance` 勞動保險, `welfare_retirement` 勞動福祉退休, `labor_standards` 勞動條件及就業平等, `occupational_safety` 職業安全衛生, `labor_inspection` 勞動檢查, `vocational_training` 職業訓練, `employment_services` 就業服務, `other` 其他 (key or label). Omit for all |
+| `topic` | string[] | no | 智慧財產: these rights: `patent` 專利, `trademark` 商標, `copyright` 著作權, `trade_secret` 營業秘密, `ic_layout` 積體電路電路布局, `optical_disc` 光碟, `other` 其他. 租稅法規: these taxes by law name: `稅捐稽徵法`, `所得稅法`, `所得基本稅額條例`, `營業稅法`, `貨物稅條例`, `特種貨物及勞務稅條例`, `菸酒稅法`, `證券交易稅條例`, `期貨交易稅條例`, `遺產及贈與稅法`, `土地稅法`, `房屋稅條例`, `契稅條例`, `娛樂稅法`, `印花稅法`, `使用牌照稅法`, `關稅法`, `海關緝私條例`. 勞動法規: these 目 (categories): `organization` 組織, `labor_relations` 勞動關係, `labor_insurance` 勞動保險, `welfare_retirement` 勞動福祉退休, `labor_standards` 勞動條件及就業平等, `occupational_safety` 職業安全衛生, `labor_inspection` 勞動檢查, `vocational_training` 職業訓練, `employment_services` 就業服務, `other` 其他 (key or label). 央行法令: these 法規體系 (categories): `general_provisions` 總綱, `organization` 組織, `banking` 業務, `issuing` 發行, `forex` 外匯, `treasury` 國庫, `inspection` 檢查, `it` 資訊, `other` 其他 (key or label). Omit for all |
 
 Each result shows the title (with the article or point that matched), category, issuing unit,
 字號, date, id (`fsc:GL004294`), status when not plainly in force, and the matching text.
@@ -363,6 +363,28 @@ article. A Ministry of Finance ruling that 租稅法規 also holds is served fro
 
 Ids look like `molint:20241231:勞職授1130207863` (a ruling: its date, 字 and number), `mol:FL015101` (a rule) and
 `osha:212505` (a guideline). Same plans as financial regulations: MCP Pro / RegAI Pro, an upgrade message on Free.
+
+---
+
+## Central bank regulations (央行法令)
+
+The Central Bank's (中央銀行) rules and circulars from its laws and regulations database (www.law.cbc.gov.tw), searched
+with the same two tools; pass `domain: ["cbc"]` to search them alone, and `topic` to narrow by 法規體系 (e.g.
+`topic: ["forex"]`). It holds the administrative rules (行政規則) and substantive regulations (實質法規命令) the national
+laws database does not (about 90), and about 490 circulars (行政令函) since 1979, including the notices on the discount
+rate and reserve ratios.
+
+**Status.** Rules the source marks as repealed or no longer applicable are left out unless `include_repealed`. The
+source marks only some circulars: the status of an unmarked one reads 「來源網站未標示停止適用」 (not marked by the source
+as no longer applicable). A note (提醒) lists a later amendment or repeal of the rule a circular relates to, and the
+newest document of the same kind, such as the latest discount rate notice.
+
+**References.** Laws and regulations in the national laws database are not copied: they appear as article hits marked
+綜合法規. Where the source lists only some articles of a law, only those articles are searched here. A rule issued with the
+Financial Supervisory Commission that 金融法規 also holds is served from 金融法規.
+
+Ids look like `cbc:LA03B026` (a rule) and `cbcso:10513` (a circular). Same plans as financial regulations: MCP Pro /
+RegAI Pro, an upgrade message on Free.
 
 ---
 
