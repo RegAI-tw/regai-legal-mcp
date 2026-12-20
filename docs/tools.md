@@ -344,7 +344,7 @@ search them alone, and `topic` to narrow by 目 (e.g. `topic: ["labor_standards"
   interpretive order and notice (函釋・解釋令・公告, about 7,400) on the Labor Standards Act, labor insurance, labor
   pensions, employment services and foreign workers, occupational safety and health, labor disputes, unions and
   vocational training, including those of the former Council of Labor Affairs and the Ministry of the Interior;
-- the Occupational Safety and Health Administration's guidelines (指引), which are guidance, not binding rules;
+- the Occupational Safety and Health Administration's guidelines (指引), labelled 指引 as at the source;
 - Workforce Development Agency rules the laws database does not list.
 
 Each hit is tagged with its 目, e.g. 〔勞動法規・勞動條件及就業平等・函釋（函）〕. A ruling takes the 目 of the articles it
