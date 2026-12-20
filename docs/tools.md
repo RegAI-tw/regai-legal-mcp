@@ -371,7 +371,7 @@ Ids look like `molint:20241231:勞職授1130207863` (a ruling: its date, 字 and
 The Central Bank's (中央銀行) rules and circulars from its laws and regulations database (www.law.cbc.gov.tw), searched
 with the same two tools; pass `domain: ["cbc"]` to search them alone, and `topic` to narrow by 法規體系 (e.g.
 `topic: ["forex"]`). It holds the administrative rules (行政規則) and substantive regulations (實質法規命令) the national
-laws database does not (about 90), and about 490 circulars (行政令函) since 1979, including the notices on the discount
+laws database does not (about 90), and about 490 circulars (行政令函) since 1967, including the notices on the discount
 rate and reserve ratios.
 
 **Status.** Rules the source marks as repealed or no longer applicable are left out unless `include_repealed`. The
