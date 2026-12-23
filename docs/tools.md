@@ -160,6 +160,10 @@ Each row gives the citation, date, 案由, match count, `jid` and the first
 matching passage. There is no date filter: every matching decision can be
 reached.
 
+**Complete lists.** With `all: true`, one call returns up to 100 decisions as
+short rows (citation, date, 案由, `jid`) without the passages. If more match, the
+result says how many are left; `page: 2` with `all: true` gives rows 101–200.
+
 **Very common phrases.** A phrase too common to count (e.g. 信賴保護原則,
 不當得利) is still listed: newest first, batch by batch, with no exact total.
 Each batch ends with a `cursor`; pass it back with the next `page` for the
@@ -173,6 +177,7 @@ following (older) batch.
 | `case_types` | string[] | no | Any of `C`, `V`, `M`, `A`, `P` |
 | `page` | integer | no | 1-based page (default 1) |
 | `page_size` | integer | no | Rows per page (default 20, max 50) |
+| `all` | boolean | no | Complete list: up to 100 short rows per call; `page_size` is ignored |
 | `cursor` | string | no | Only to continue a very common phrase's batch list: the `cursor` the previous batch gave |
 | `sources` | string[] | no | Same values as in `search_decisions`; `constitutional` lists 憲判字 and 釋字 as one 憲法審查 block with its own exact total |
 

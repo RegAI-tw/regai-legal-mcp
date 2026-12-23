@@ -3,6 +3,12 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
+## 2026-12-23 — Complete lists of decisions
+
+- `search_decisions_exact` takes `all` (boolean): up to 100 decisions in one call, as short rows without passages, for
+  requests such as 「列出所有裁判」. Assistants used to stop after the first page of 20. If more than 100 match, the
+  result says how many are left, and `page: 2` continues the list.
+
 ## 2026-12-20 — Central bank regulations (央行法令), MCP Pro
 
 - New content in `search_domain_corpus` / `get_domain_document`: the Central Bank's (中央銀行) administrative rules and
