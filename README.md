@@ -21,7 +21,7 @@ RegAI Legal MCP is a hosted [Model Context Protocol](https://modelcontextprotoco
 |---|---|
 | `search_law` | Search law articles by legal concept, keyword or article reference |
 | `search_law_titles` | Resolve a full or partial law name to the official name(s) |
-| `get_article_by_number` | Exact text of one article by law name + number (optionally the official English) |
+| `get_article_by_number` | Exact text of one article, or up to 10 articles of one law in a single call, by law name + number (optionally the official English) |
 | `get_law_hierarchy` | Chapter / section / article outline of one law |
 | `get_law_details` | Full text of an entire law, as Markdown |
 | `search_decisions` | Search court decisions by concept, fact pattern or keyword, ranked by relevance |
@@ -29,7 +29,7 @@ RegAI Legal MCP is a hosted [Model Context Protocol](https://modelcontextprotoco
 | `get_decision_details` | Full text of one decision by its id (`jid`) |
 | `search_grand_chamber_decisions` | Search Grand Chamber (大法庭) rulings that resolve divergent interpretations |
 | `search_domain_corpus` | Search Taiwan agency regulations: financial (金融法規), economic (經濟法規), intellectual property (智慧財產), tax (租稅法規), labor (勞動法規) and central bank (央行法令) statutes, regulations, rulings (函釋), court rulings and more, each with its category and status. **MCP Pro** |
-| `get_domain_document` | Full text of one agency-regulation record by id or document number (字號). **MCP Pro** |
+| `get_domain_document` | Full text of one agency-regulation record by id or document number (字號), optionally the agency's official English. **MCP Pro** |
 
 Full parameters and examples: [docs/tools.md](docs/tools.md).
 

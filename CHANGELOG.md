@@ -3,6 +3,15 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
+## Unreleased — Several articles in one call; official English of agency regulations
+
+- `get_article_by_number` takes `article_numbers`: up to 10 articles of one law in one call, counted as one call. It
+  names the articles it could not find and returns the others. `article_number` works as before; one of the two is needed.
+- `get_domain_document` takes `lang: "en"` (MCP Pro): the agency's official English for about 980 records, with the date
+  of the version it translates. The status always comes from the Chinese record. `search_domain_corpus` marks the
+  records that have an English version; searching stays in Chinese.
+- The server instructions name all six agency-regulation databases.
+
 ## 2026-12-23 — Complete lists of decisions
 
 - `search_decisions_exact` takes `all` (boolean): up to 100 decisions in one call, as short rows without passages, for

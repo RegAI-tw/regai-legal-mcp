@@ -58,22 +58,26 @@ match.
 |---|---|---|---|
 | `query` | string | yes | Full or partial law name, e.g. `個人資料`, `營業秘密` |
 
-### `get_article_by_number`: Get a law article by number
+### `get_article_by_number`: Get law articles by number
 
-The exact text of one article. Returns the current version and, for a pending
-amendment, its historical counterpart too.
+The exact text of one article, or of up to 10 articles of the same law in one call
+(counted as one call). Returns the current version and, for a pending amendment, its
+historical counterpart too. Articles that cannot be found are named; the others are
+returned.
 
 Use it to get an article's exact text before citing it by number, including articles of
-laws other than the one searched; several articles can be fetched in parallel. An article
+laws other than the one searched. An article
 not found here should not be cited by number as if verified.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `law_name` | string | yes | Official law name, e.g. `民法`, `中華民國刑法`, `勞動基準法` |
-| `article_number` | string | yes | As in the law, without 條: `184`, `12-1`, `1211-1` |
+| `article_number` | string | one of the two | One article, as in the law, without 條: `184`, `12-1`, `1211-1` |
+| `article_numbers` | string[] | one of the two | Several articles of this law, at most 10: `["184", "185", "191-2"]` |
 | `lang` | string | no | `en` for the official government English translation when one exists (about 21% of laws); omit or `zh-TW` for Chinese |
 
-Example: `{"law_name": "民法", "article_number": "184"}`
+Examples: `{"law_name": "民法", "article_number": "184"}`,
+`{"law_name": "民法", "article_numbers": ["184", "185", "191-2"]}`
 
 ### `get_law_hierarchy`: Get a law's outline
 
@@ -253,6 +257,13 @@ names (「109年度執行業務者費用標準」), with the other years listed 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `id_or_number` | string | yes | The id from `search_domain_corpus` (`fsc:GL004294` or `GL004294`) or a 字號; several records can share a 字號 (a 令 and its companion 函), and all are returned |
+| `lang` | string | no | `en` for the agency's official English where one exists (about 980 records in all databases, none in 智慧財產; `search_domain_corpus` marks them); omit for Chinese |
+
+With `lang: "en"`, the facts and the status always come from the Chinese record. The English takes the
+place of the Chinese text when it translates the current version; an older translation comes together
+with the Chinese text and a note. A translation known not to match the current text is not given, and a
+record without one returns the Chinese, saying so. The English is the agency's translation, for
+reference only.
 
 Returns the record as Markdown: category, issuing unit, 字號, dates, status, content, 編註
 (editor's notes), legislative history and attachment links. Source: 金融監督管理委員會主管法規查詢系統.

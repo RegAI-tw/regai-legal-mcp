@@ -20,7 +20,7 @@ RegAI 法律 MCP 是一個雲端託管的 [Model Context Protocol](https://model
 |---|---|
 | `search_law` | 以法律概念、關鍵字或條號搜尋法條 |
 | `search_law_titles` | 把完整或部分法規名稱對應到正式名稱 |
-| `get_article_by_number` | 依法規名稱與條號取得條文全文（可選官方英譯） |
+| `get_article_by_number` | 依法規名稱與條號取得條文全文，同一法規一次最多 10 條（可選官方英譯） |
 | `get_law_hierarchy` | 法規的章、節、條架構 |
 | `get_law_details` | 整部法規全文（Markdown） |
 | `search_decisions` | 以法律概念、事實或關鍵字搜尋裁判，依相關性排序 |
@@ -28,7 +28,7 @@ RegAI 法律 MCP 是一個雲端託管的 [Model Context Protocol](https://model
 | `get_decision_details` | 依裁判 id（`jid`）取得裁判全文 |
 | `search_grand_chamber_decisions` | 搜尋統一法律見解的大法庭裁定 |
 | `search_domain_corpus` | 搜尋專業法規：金融法規（金管會主管）、經濟法規（經濟部主管）、智慧財產（智慧局主管）、租稅法規（財政部主管）、勞動法規（勞動部主管）與央行法令（中央銀行主管）的法律、法規命令、函釋、司法判解等，每筆標示法規類別與適用狀態。**MCP Pro** |
-| `get_domain_document` | 依 id 或發文字號取得一筆專業法規全文。**MCP Pro** |
+| `get_domain_document` | 依 id 或發文字號取得一筆專業法規全文（可選主管機關英譯）。**MCP Pro** |
 
 完整參數與範例：[docs/tools.md](docs/tools.md)（英文）。
 
