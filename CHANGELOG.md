@@ -3,7 +3,7 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
-## Unreleased — Several articles in one call; official English of agency regulations
+## 2026-12-24 — Several articles in one call; official English of agency regulations
 
 - `get_article_by_number` takes `article_numbers`: up to 10 articles of one law in one call, counted as one call. It
   names the articles it could not find and returns the others. `article_number` works as before; one of the two is needed.
