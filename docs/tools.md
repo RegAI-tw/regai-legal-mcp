@@ -193,8 +193,13 @@ The full text of one decision, every fragment in order.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `jid` | string | yes | The decision id exactly as returned by the search tools, e.g. `TPSM,110,台上大,3997,20220428,2`. A Council of Grand Justices Interpretation is read the same way, by its jid (`JCCC,110,釋,812,20211210`) or as `釋字第812號`; a Constitutional Court judgment by its jid (`JCCC,111,憲判,8,20220527`) or as `111年憲判字第8號` |
+| `jid` | string | yes | The decision id exactly as returned by the search tools, e.g. `TPSM,110,台上大,3997,20220428,2`, or a court and case number, e.g. `最高法院112年度台上字第1234號`. With MCP Pro also district, high and other lower court decisions, e.g. `臺灣臺北地方法院112年度訴字第123號`. A Council of Grand Justices Interpretation is read the same way, by its jid (`JCCC,110,釋,812,20211210`) or as `釋字第812號`; a Constitutional Court judgment by its jid (`JCCC,111,憲判,8,20220527`) or as `111年憲判字第8號` |
 | `lang` | string | no | `en` returns the official English text of a 釋字 interpretation where one exists; ignored for other decisions |
+| `part` | integer | no | Lower court decisions only: a long decision comes in parts; the reply says how many there are |
+
+Lower court decisions are read by exact number only and are not searchable by topic. RegAI's own copy is checked first;
+a newer decision is looked up live on the Judicial Yuan's website, within an hourly limit. Several decisions can share a
+number: the tool then lists them, each with its `jid`. Later appeals are not shown.
 
 A decision that cites Ministry of Labor rulings by their 字號 ends with 【本裁判引用之勞動部函釋】, listing them with the ids to pass to `get_domain_document` (MCP Pro for the text).
 

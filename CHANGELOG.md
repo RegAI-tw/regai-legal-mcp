@@ -3,6 +3,14 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
+## 2026-12-24 — Decisions of every court by case number
+
+- `get_decision_details` also takes a court and case number (`臺灣臺北地方法院112年度訴字第123號`). Top-court decisions: every
+  plan. District, high and other lower court decisions: MCP Pro; a refused call on the free plan is not counted.
+- Newer decisions not yet in RegAI's copy are looked up live on the Judicial Yuan's website, so the tool is now marked
+  `openWorldHint: true`. Lower court decisions are read by number only; the search tools still cover the top courts.
+- New optional `part` for long lower court decisions.
+
 ## 2026-12-24 — Several articles in one call; official English of agency regulations
 
 - `get_article_by_number` takes `article_numbers`: up to 10 articles of one law in one call, counted as one call. It
