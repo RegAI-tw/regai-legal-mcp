@@ -3,6 +3,16 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
+## 2026-12-25 — Fair trade regulations (公平交易), MCP Pro
+
+- New content in `search_domain_corpus` / `get_domain_document`: about 170 rules and interpretations of the Fair Trade
+  Commission (公平交易委員會): disposal directions, guidelines, interpretive orders, administrative interpretations and
+  agreements with other agencies. About 45 have an English version (`lang: "en"`).
+- `domain` accepts `ftc`, and `topic` also takes a subject: `merger` 結合, `concerted_action` 聯合行為,
+  `false_advertising` 不實廣告, `multilevel_marketing` 多層次傳銷, … (key or label).
+- Interpretations that cite the Fair Trade Act's article numbers from before 2015 show today's numbers.
+- `search_domain_corpus`: an article named in the query (「公司法第11條」) comes first, in every agency database.
+
 ## 2026-12-24 — Decisions of every court by case number
 
 - `get_decision_details` also takes a court and case number (`臺灣臺北地方法院112年度訴字第123號`). Top-court decisions: every
