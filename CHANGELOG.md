@@ -3,6 +3,13 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
+## 2026-12-28 — Fair Trade Commission decisions (行政決定), MCP Pro
+
+- New content in `search_domain_corpus` / `get_domain_document`: about 5,800 decisions of the Fair Trade Commission in individual
+  cases since 1992, with their status (已撤銷, 部分撤銷) and the top-court rulings that name them.
+- New optional `record_type` (`rules`, `decisions`). With `domain: ["ftc"]` and no value, both come back as separate lists.
+- `get_decision_details` lists the Commission's decisions a ruling names.
+
 ## 2026-12-25 — Fair trade regulations (公平交易), MCP Pro
 
 - New content in `search_domain_corpus` / `get_domain_document`: about 170 rules and interpretations of the Fair Trade

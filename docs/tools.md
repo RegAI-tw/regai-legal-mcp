@@ -247,6 +247,7 @@ results, and the call is not counted toward the monthly limit.
 | `include_repealed` | boolean | no | Include records no longer in force (default false) |
 | `limit` | integer | no | Maximum records (default 10, max 20) |
 | `domain` | string[] | no | Only these databases: `finance` (金融法規), `economy` (經濟法規), `ip` (智慧財產), `tax` (租稅法規), `labor` (勞動法規), `cbc` (央行法令), `ftc` (公平交易); omit for all |
+| `record_type` | string | no | 公平交易 only: `rules` or `decisions` (行政決定); omit for both, listed separately |
 | `year_from` | integer | no | Earliest issue year (發布日期), inclusive: ROC year (`110`) or Gregorian (`2021`); values up to 200 are read as ROC. Set only when the user asks for a period |
 | `year_to` | integer | no | Latest issue year, inclusive |
 | `topic` | string[] | no | 智慧財產: these rights: `patent` 專利, `trademark` 商標, `copyright` 著作權, `trade_secret` 營業秘密, `ic_layout` 積體電路電路布局, `optical_disc` 光碟, `other` 其他. 租稅法規: these taxes by law name: `稅捐稽徵法`, `所得稅法`, `所得基本稅額條例`, `營業稅法`, `貨物稅條例`, `特種貨物及勞務稅條例`, `菸酒稅法`, `證券交易稅條例`, `期貨交易稅條例`, `遺產及贈與稅法`, `土地稅法`, `房屋稅條例`, `契稅條例`, `娛樂稅法`, `印花稅法`, `使用牌照稅法`, `關稅法`, `海關緝私條例`. 勞動法規: these 目 (categories): `organization` 組織, `labor_relations` 勞動關係, `labor_insurance` 勞動保險, `welfare_retirement` 勞動福祉退休, `labor_standards` 勞動條件及就業平等, `occupational_safety` 職業安全衛生, `labor_inspection` 勞動檢查, `vocational_training` 職業訓練, `employment_services` 就業服務, `other` 其他 (key or label). 央行法令: these 法規體系 (categories): `general_provisions` 總綱, `organization` 組織, `banking` 業務, `issuing` 發行, `forex` 外匯, `treasury` 國庫, `inspection` 檢查, `it` 資訊, `other` 其他 (key or label). 公平交易: these subjects: `monopoly` 獨占, `merger` 結合, `concerted_action` 聯合行為, `resale_price` 限制轉售價格, `restraint` 限制競爭, `false_advertising` 不實廣告, `deceptive_unfair` 欺罔或顯失公平, `multilevel_marketing` 多層次傳銷, `market_definition` 市場界定, `scope` 行為主體, `industry` 特定事業, `procedure` 程序, `coordination` 行政協調, `other` 其他 (key or label). Omit for all |
@@ -415,7 +416,15 @@ About 170 rules and interpretations of the Fair Trade Commission (公平交易�
 (law.ftc.gov.tw) and its website (www.ftc.gov.tw), searched with the same two tools; pass `domain: ["ftc"]` to search them
 alone, and `topic` to narrow by subject (e.g. `topic: ["merger"]`). It holds the disposal directions (處理原則), policy
 statements and guidelines, interpretive orders (解釋令), administrative interpretations (行政解釋) and the agreements with
-other agencies on who handles what (行政協調). Decisions in individual cases (處分書) are not included.
+other agencies on who handles what (行政協調).
+
+**Decisions (行政決定).** Also about 5,800 of the Commission's decisions in individual cases since 1992: penalties, and decisions on
+mergers and concerted action. With `domain: ["ftc"]` the rules come first and up to 5 decisions follow in their own list;
+`record_type: "decisions"` (or `"rules"`) returns one kind only. Without `domain: ["ftc"]` only rules are searched, and a line says
+that decisions exist. A decision can be found by its number (`公處字第102192號`). Each shows its status from the Commission's own notes
+(已撤銷 revoked, 部分撤銷 partly revoked); no note does not mean it is final. The full record lists the top-court rulings that name
+it, and `get_decision_details` lists the decisions a ruling names. Excerpts say which section they come from: 事實 (facts) reports the
+parties' statements, not the Commission's findings.
 
 **Article numbers.** The amendment of the Fair Trade Act published on 4 February 2015 renumbered many articles.
 Interpretations made before it cite the old numbers; a note on the record gives today's numbers, from the Commission's own
@@ -429,7 +438,7 @@ mark reads 「來源網站未標示停止適用」 (not marked by the source as 
 **References.** The Fair Trade Act and the Commission's regulations are in the national laws database: they appear as article
 hits marked 綜合法規.
 
-Ids look like `ftc:GL000244`. Same plans as financial regulations: MCP Pro / RegAI Pro, an upgrade message on Free.
+Ids look like `ftc:GL000244`, decisions `ftcd:…`. Same plans as financial regulations: MCP Pro / RegAI Pro, an upgrade message on Free.
 
 ---
 
