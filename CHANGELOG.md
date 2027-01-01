@@ -3,6 +3,16 @@
 Changes to the RegAI Legal MCP service as seen by clients (tools, parameters,
 auth, limits). Dates are when the change went live on `https://mcp.regai.tw/mcp`.
 
+## 2027-01-01 — Consumer protection regulations (消保法規) and find_standard_contract
+
+- New tool `find_standard_contract`, on every plan: for a kind of consumer transaction in everyday Chinese (`租房子`, `健身房`), which
+  mandatory and prohibitory provisions (定型化契約應記載及不得記載事項, binding on the business) and which model contract (範本, for reference)
+  exist, since when, the review period, the agency in charge and source links.
+- New content in `search_domain_corpus` / `get_domain_document` (MCP Pro): 88 sets of those provisions and 96 model contracts with their
+  full text by clause, about 300 rulings on the Consumer Protection Act and 7 administrative rules, from the Consumer Protection Committee
+  (行政院消費者保護會).
+- `domain` accepts `consumer`, and `topic` also takes its categories (`車輛房屋類`, `休閒旅遊類`, `金融保險類`, …).
+
 ## 2026-12-28 — Fair Trade Commission decisions (行政決定), MCP Pro
 
 - New content in `search_domain_corpus` / `get_domain_document`: about 5,800 decisions of the Fair Trade Commission in individual

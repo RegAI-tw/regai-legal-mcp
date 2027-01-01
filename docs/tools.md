@@ -1,6 +1,6 @@
 # Tool reference
 
-The RegAI Legal MCP exposes 11 tools (the 2 agency-regulation tools, 金融法規, 經濟法規, 智慧財產, 租稅法規, 勞動法規, 央行法令 and 公平交易, return results on MCP Pro). All are read-only and idempotent
+The RegAI Legal MCP exposes 12 tools (`search_domain_corpus` and `get_domain_document`, over 金融法規, 經濟法規, 智慧財產, 租稅法規, 勞動法規, 央行法令, 公平交易 and 消保法規, return results on MCP Pro). All are read-only and idempotent
 (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`).
 Text inputs (queries, law names, phrases) are **Traditional Chinese**.
 
@@ -12,8 +12,8 @@ what is possible and for writing better prompts.
 - [Court decisions](#court-decisions): `search_decisions`,
   `search_decisions_exact`, `get_decision_details`,
   `search_grand_chamber_decisions`
-- [Financial regulations](#financial-regulations-金融法規), [economic regulations](#economic-regulations-經濟法規), [intellectual property](#intellectual-property-智慧財產), [tax regulations](#tax-regulations-租稅法規), [labor regulations](#labor-regulations-勞動法規), [central bank regulations](#central-bank-regulations-央行法令) and [fair trade regulations](#fair-trade-regulations-公平交易):
-  `search_domain_corpus`, `get_domain_document` (MCP Pro)
+- [Financial regulations](#financial-regulations-金融法規), [economic regulations](#economic-regulations-經濟法規), [intellectual property](#intellectual-property-智慧財產), [tax regulations](#tax-regulations-租稅法規), [labor regulations](#labor-regulations-勞動法規), [central bank regulations](#central-bank-regulations-央行法令), [fair trade regulations](#fair-trade-regulations-公平交易) and [consumer protection regulations](#consumer-protection-regulations-消保法規):
+  `search_domain_corpus`, `get_domain_document` (MCP Pro), `find_standard_contract` (every plan)
 
 Case-type codes used by the decision tools: `C` 憲法 (constitutional),
 `V` 民事 (civil), `M` 刑事 (criminal), `A` 行政 (administrative),
@@ -246,11 +246,11 @@ results, and the call is not counted toward the monthly limit.
 | `unit` | string | no | Only one issuing unit: `銀行局`, `證券期貨局`, `保險局`, `檢查局` or `本會` |
 | `include_repealed` | boolean | no | Include records no longer in force (default false) |
 | `limit` | integer | no | Maximum records (default 10, max 20) |
-| `domain` | string[] | no | Only these databases: `finance` (金融法規), `economy` (經濟法規), `ip` (智慧財產), `tax` (租稅法規), `labor` (勞動法規), `cbc` (央行法令), `ftc` (公平交易); omit for all |
+| `domain` | string[] | no | Only these databases: `finance` (金融法規), `economy` (經濟法規), `ip` (智慧財產), `tax` (租稅法規), `labor` (勞動法規), `cbc` (央行法令), `ftc` (公平交易), `consumer` (消保法規); omit for all |
 | `record_type` | string | no | 公平交易 only: `rules` or `decisions` (行政決定); omit for both, listed separately |
 | `year_from` | integer | no | Earliest issue year (發布日期), inclusive: ROC year (`110`) or Gregorian (`2021`); values up to 200 are read as ROC. Set only when the user asks for a period |
 | `year_to` | integer | no | Latest issue year, inclusive |
-| `topic` | string[] | no | 智慧財產: these rights: `patent` 專利, `trademark` 商標, `copyright` 著作權, `trade_secret` 營業秘密, `ic_layout` 積體電路電路布局, `optical_disc` 光碟, `other` 其他. 租稅法規: these taxes by law name: `稅捐稽徵法`, `所得稅法`, `所得基本稅額條例`, `營業稅法`, `貨物稅條例`, `特種貨物及勞務稅條例`, `菸酒稅法`, `證券交易稅條例`, `期貨交易稅條例`, `遺產及贈與稅法`, `土地稅法`, `房屋稅條例`, `契稅條例`, `娛樂稅法`, `印花稅法`, `使用牌照稅法`, `關稅法`, `海關緝私條例`. 勞動法規: these 目 (categories): `organization` 組織, `labor_relations` 勞動關係, `labor_insurance` 勞動保險, `welfare_retirement` 勞動福祉退休, `labor_standards` 勞動條件及就業平等, `occupational_safety` 職業安全衛生, `labor_inspection` 勞動檢查, `vocational_training` 職業訓練, `employment_services` 就業服務, `other` 其他 (key or label). 央行法令: these 法規體系 (categories): `general_provisions` 總綱, `organization` 組織, `banking` 業務, `issuing` 發行, `forex` 外匯, `treasury` 國庫, `inspection` 檢查, `it` 資訊, `other` 其他 (key or label). 公平交易: these subjects: `monopoly` 獨占, `merger` 結合, `concerted_action` 聯合行為, `resale_price` 限制轉售價格, `restraint` 限制競爭, `false_advertising` 不實廣告, `deceptive_unfair` 欺罔或顯失公平, `multilevel_marketing` 多層次傳銷, `market_definition` 市場界定, `scope` 行為主體, `industry` 特定事業, `procedure` 程序, `coordination` 行政協調, `other` 其他 (key or label). Omit for all |
+| `topic` | string[] | no | 智慧財產: these rights: `patent` 專利, `trademark` 商標, `copyright` 著作權, `trade_secret` 營業秘密, `ic_layout` 積體電路電路布局, `optical_disc` 光碟, `other` 其他. 租稅法規: these taxes by law name: `稅捐稽徵法`, `所得稅法`, `所得基本稅額條例`, `營業稅法`, `貨物稅條例`, `特種貨物及勞務稅條例`, `菸酒稅法`, `證券交易稅條例`, `期貨交易稅條例`, `遺產及贈與稅法`, `土地稅法`, `房屋稅條例`, `契稅條例`, `娛樂稅法`, `印花稅法`, `使用牌照稅法`, `關稅法`, `海關緝私條例`. 勞動法規: these 目 (categories): `organization` 組織, `labor_relations` 勞動關係, `labor_insurance` 勞動保險, `welfare_retirement` 勞動福祉退休, `labor_standards` 勞動條件及就業平等, `occupational_safety` 職業安全衛生, `labor_inspection` 勞動檢查, `vocational_training` 職業訓練, `employment_services` 就業服務, `other` 其他 (key or label). 央行法令: these 法規體系 (categories): `general_provisions` 總綱, `organization` 組織, `banking` 業務, `issuing` 發行, `forex` 外匯, `treasury` 國庫, `inspection` 檢查, `it` 資訊, `other` 其他 (key or label). 公平交易: these subjects: `monopoly` 獨占, `merger` 結合, `concerted_action` 聯合行為, `resale_price` 限制轉售價格, `restraint` 限制競爭, `false_advertising` 不實廣告, `deceptive_unfair` 欺罔或顯失公平, `multilevel_marketing` 多層次傳銷, `market_definition` 市場界定, `scope` 行為主體, `industry` 特定事業, `procedure` 程序, `coordination` 行政協調, `other` 其他 (key or label). 消保法規: these categories: `車輛房屋類`, `休閒旅遊類`, `運輸通信類`, `金融保險類`, `文教補習類`, `保育教養類`, `醫療保健類`, `殯葬禮儀類`, `電腦電器類`, `電視育樂類`, `禮券`, `其他`, `主管法規`. Omit for all |
 
 Each result shows the title (with the article or point that matched), category, issuing unit,
 字號, date, id (`fsc:GL004294`), status when not plainly in force, and the matching text.
@@ -439,6 +439,30 @@ mark reads 「來源網站未標示停止適用」 (not marked by the source as 
 hits marked 綜合法規.
 
 Ids look like `ftc:GL000244`, decisions `ftcd:…`. Same plans as financial regulations: MCP Pro / RegAI Pro, an upgrade message on Free.
+
+---
+
+## Consumer protection regulations (消保法規)
+
+The documents the Consumer Protection Committee (行政院消費者保護會) publishes: 88 sets of mandatory and prohibitory provisions for standard
+contracts (定型化契約應記載及不得記載事項), 96 model contracts (定型化契約範本), about 300 rulings (函釋) on the Consumer Protection Act and 7
+administrative rules. Source: the committee's pages on ey.gov.tw.
+
+**Two effects.** The provisions bind the business (Consumer Protection Act, Article 17): a clause against them is void, and a required clause
+left out still applies. A model contract is for reference only. A model older than the provisions' latest change is marked; the provisions prevail.
+
+### `find_standard_contract`: Find standard contract rules and templates
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `transaction` | string | yes | The kind of transaction in everyday Chinese, e.g. `租房子`, `健身房`, `買預售屋` |
+
+Every plan. Returns which documents exist, since when they apply, the review period (審閱期間), the agency in charge, ids and source links. When
+nothing matches, it lists the names of all contract types, so the assistant can choose one and call again. No match means the register
+has no such document, not that no rule exists.
+
+Read the text with `get_domain_document` (the id as given), or search it by clause with `search_domain_corpus` and
+`domain: ["consumer"]`: MCP Pro / RegAI Pro, an upgrade message on Free.
 
 ---
 
